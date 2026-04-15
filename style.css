@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#app-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Nằm dưới */
+}
+
+/* Thẻ thông tin nổi trên bản đồ */
+#aqi-card {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000; /* Nổi lên trên bản đồ */
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    width: 320px;
+    backdrop-filter: blur(5px);
+}
+
+#city-name {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.aqi-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+#aqi-value {
+    font-size: 42px;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: white;
+    background-color: #999; /* Màu mặc định */
+}
+
+#aqi-status {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.weather-info p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.dominent-pol {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #c0392b;
+}
+
+#update-time {
+    display: block;
+    margin-top: 15px;
+    font-size: 11px;
+    color: #888;
+}
+/* Giao diện khối bộ lọc */
+/* Thanh Chú giải và Lọc AQI nằm dưới đáy */
+#aqi-legend-filter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    text-align: center;
+    white-space: nowrap; /* Tránh rớt dòng trên màn hình nhỏ */
+}
+
+.legend-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.filter-btn {
+    border: 2px solid transparent;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-size: 13px;
+}
+
+/* Nút Tất cả mặc định */
+.filter-btn[data-max="5000"] {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+/* Hiệu ứng khi di chuột và khi được chọn */
+.filter-btn:hover {
+    opacity: 0.8;
+}
+
+.filter-btn.active {
+    border: 2px solid #000;
+    transform: scale(1.05); /* Phóng to nhẹ nút đang chọn */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
